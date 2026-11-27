@@ -180,7 +180,7 @@ jl _ret0
 _free: # Altera bit de ocupacao
 movq %rdi, %r10
 subq $9, %r10
-movq %r10, %r12 # r12 aponta para o inicio do bloco
+movq %r10, %r12 # r12 aponta para o inicio do bloco -- %r12 não deveria ser preservado?
 movb $0, (%r10)
 _ret1:
 movq $1, %rax # Retorna 1 (sucesso)
