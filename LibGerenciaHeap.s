@@ -34,13 +34,14 @@ movq %r9, current_brk
 popq %rbp
 ret
 
-# 1 - Procura bloco livre com tamanho igual ou superior a bytes
-# 2 - se strategy == 0 (worst fit), ocupa o primeiro bloco livre que encontrar
-#     se startegy == 1 (best fit), cria um subregistro apenas se restar espaco
-#     para um novo registro de pelo menos 1 byte de dado (10 bytes no total).
-# 3 - se nao encontrar, abre espaco para um novo bloco
-# 4 - Se nao encontrar, cria um novo registro
-# 5 - Retorna o endereco correspondente
+# 1 - Procura bloco livre com tamanho igual ou superior ao argumento.
+# 2 - se strategy == 0 (worst fit), busca maior bloco utilizavel disponivel
+#     se startegy == 1 (best fit), busca menor bloco utilizavel disponivel
+# 3 - Se houver espaco para criar um novo registro de pelo menos 1 byte
+#     de dados (10 bytes no total), faz isso.
+# 4 - se nao encontrar, abre espaco para um novo bloco com tamanho
+#     igual a requisicao.
+# 5 - Retorna o endereco correspondente.
 # void* memory_alloc(unsigned long int bytes, unsigned char strategy);
 memory_alloc:
 pushq %rbp
@@ -180,7 +181,7 @@ jl _ret0
 _free: # Altera bit de ocupacao
 movq %rdi, %r10
 subq $9, %r10
-movq %r10, %r12 # r12 aponta para o inicio do bloco -- %r12 não deveria ser preservado?
+movq %r10, %r12 # r12 aponta para o inicio do bloco
 movb $0, (%r10)
 _ret1:
 movq $1, %rax # Retorna 1 (sucesso)
